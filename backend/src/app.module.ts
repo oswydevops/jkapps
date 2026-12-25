@@ -12,6 +12,17 @@ const web = existsSync(join(WEB_DIR, 'index.html'))
       ServeStaticModule.forRoot({
         rootPath: WEB_DIR,
         exclude: ['/api/{*rest}'],
+        serveStaticOptions: {
+          // El nombre lleva un hash del contenido: nunca cambian, se guardan un año.
+          setHeaders: (res, path) => {
+            if (/-[\w-]{8}\.(js|css|woff2)$/.test(path)) {
+              res.setHeader(
+                'Cache-Control',
+                'public, max-age=31536000, immutable',
+              );
+            }
+          },
+        },
       }),
     ]
   : [];

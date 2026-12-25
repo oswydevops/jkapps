@@ -22,7 +22,11 @@ export class PhoneScene extends Stage {
     lang: Lang,
   ): Promise<PhoneScene> {
     const [icon] = await Promise.all([loadImage(`/icons/facturo.webp`), fontsReady()]);
-    return new PhoneScene(canvas, (language) => screenTexture(screen, icon, language), lang);
+    return new PhoneScene(
+      canvas,
+      (language) => screenTexture(screen, icon, language),
+      lang,
+    ).warmUp();
   }
 
   private constructor(
@@ -81,7 +85,7 @@ export class PhoneScene extends Stage {
     this.start();
   }
 
-  setLang(lang: Lang): void {
+  override setLang(lang: Lang): void {
     this.display.map?.dispose();
     this.display.map = this.draw(lang);
   }

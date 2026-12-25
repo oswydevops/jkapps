@@ -37,7 +37,10 @@ import { SoonNotice } from '../ui/soon-notice';
           }
         </div>
         @if (screen(); as screen) {
-          <div class="phone">
+          <div
+            class="phone"
+            [style.view-transition-name]="screen === 'facturo' ? 'telefono' : null"
+          >
             <app-scene-3d [scene]="screen" [label]="t().apps.phone(app.name)" />
           </div>
         }

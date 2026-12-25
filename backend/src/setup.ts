@@ -1,8 +1,10 @@
 import type { INestApplication } from '@nestjs/common';
+import compression from 'compression';
 import helmet from 'helmet';
 
 /** Configuración compartida por el servidor y las pruebas. */
 export function setupApp(app: INestApplication): void {
+  app.use(compression());
   app.use(
     helmet({
       contentSecurityPolicy: {

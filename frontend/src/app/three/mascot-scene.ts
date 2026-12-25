@@ -25,7 +25,6 @@ export class MascotScene extends Stage {
   private jump = 0;
   private growth: number;
   private readonly look = { x: 0, y: 0 };
-  private readonly unlisten = new AbortController();
 
   constructor(canvas: HTMLCanvasElement) {
     super(canvas);
@@ -129,11 +128,12 @@ export class MascotScene extends Stage {
     addEventListener(
       'pointermove',
       (e) => {
+        if (!canvas.isConnected) return;
         const box = canvas.getBoundingClientRect();
         this.look.x = MathUtils.clamp((e.clientX - box.left - box.width / 2) / 500, -1, 1);
         this.look.y = MathUtils.clamp((e.clientY - box.top - box.height * 0.4) / 400, -1, 1);
       },
-      { signal: this.unlisten.signal, passive: true },
+      { passive: true },
     );
     this.yaw = REST;
     this.start();
@@ -188,10 +188,5 @@ export class MascotScene extends Stage {
     const bob = this.still ? 0 : Math.sin(time * 1.4) * 0.045;
     this.arrow.position.y = 0.78 + bob + hop * 0.2;
     this.canvas.style.cursor = this.dragging ? 'grabbing' : 'pointer';
-  }
-
-  override dispose(): void {
-    this.unlisten.abort();
-    super.dispose();
   }
 }

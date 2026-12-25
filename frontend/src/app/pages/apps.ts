@@ -52,7 +52,7 @@ import { SwapIcon } from '../ui/swap-icon';
             /></a>
           </div>
           @if (app.slug === 'facturo') {
-            <div class="phone">
+            <div class="phone" style="view-transition-name: telefono">
               <app-scene-3d scene="facturo" [label]="t().apps.phone(app.name)" />
             </div>
           }

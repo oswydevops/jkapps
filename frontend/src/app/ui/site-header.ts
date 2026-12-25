@@ -96,6 +96,7 @@ import { Logo } from './logo';
     }
     .tabs span {
       position: relative;
+      z-index: 1;
     }
     /* La pestaña activa se desliza a la siguiente durante el cambio de vista */
     .tabs .active::before {
@@ -106,6 +107,16 @@ import { Logo } from './logo';
       border-radius: 9px;
       background: var(--raised);
       view-transition-name: pestana;
+    }
+    /* Con nombre propio, las etiquetas quedan por encima de la pestaña mientras se desliza */
+    .tabs a:nth-child(1) span {
+      view-transition-name: etiqueta-1;
+    }
+    .tabs a:nth-child(2) span {
+      view-transition-name: etiqueta-2;
+    }
+    .tabs a:nth-child(3) span {
+      view-transition-name: etiqueta-3;
     }
     .btn {
       grid-column: 3;
