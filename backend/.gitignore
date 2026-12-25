@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+.env
+# Instaladores: se suben al servidor, no al repositorio
+storage/apps/**/*.apk
+storage/apps/**/*.ipa
+storage/contact/*.jsonl
+
+*.tsbuildinfo

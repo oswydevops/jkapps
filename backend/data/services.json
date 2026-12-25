@@ -1,0 +1,213 @@
+{
+  "services": [
+    {
+      "id": "moviles",
+      "icon": "phone",
+      "title": {
+        "es": "Aplicaciones móviles",
+        "en": "Mobile apps",
+        "fr": "Applications mobiles"
+      },
+      "summary": {
+        "es": "Apps para Android y iOS con un solo desarrollo.",
+        "en": "Android and iOS apps from a single build.",
+        "fr": "Des applis Android et iOS avec un seul développement."
+      },
+      "includes": [
+        {
+          "es": "Diseño de pantallas y flujo",
+          "en": "Screen and flow design",
+          "fr": "Conception des écrans et du parcours"
+        },
+        {
+          "es": "Una base de código para ambas plataformas",
+          "en": "One codebase for both platforms",
+          "fr": "Une base de code pour les deux plateformes"
+        },
+        {
+          "es": "Varios idiomas si tu público los necesita",
+          "en": "Several languages if your audience needs them",
+          "fr": "Plusieurs langues si votre public en a besoin"
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "icon": "globe",
+      "title": {
+        "es": "Sitios y aplicaciones web",
+        "en": "Websites and web apps",
+        "fr": "Sites et applications web"
+      },
+      "summary": {
+        "es": "Páginas rápidas que explican lo que haces y reciben clientes.",
+        "en": "Fast pages that explain what you do and bring in customers.",
+        "fr": "Des pages rapides qui expliquent votre activité et accueillent vos clients."
+      },
+      "includes": [
+        {
+          "es": "Diseño adaptado a móvil y escritorio",
+          "en": "Design that adapts to mobile and desktop",
+          "fr": "Conception adaptée au mobile et à l’ordinateur"
+        },
+        {
+          "es": "Catálogos, reservas y contacto por WhatsApp",
+          "en": "Catalogues, bookings and WhatsApp contact",
+          "fr": "Catalogues, réservations et contact par WhatsApp"
+        },
+        {
+          "es": "Publicación con dominio propio",
+          "en": "Launch on your own domain",
+          "fr": "Mise en ligne avec votre propre domaine"
+        }
+      ]
+    },
+    {
+      "id": "gestion",
+      "icon": "layers",
+      "title": {
+        "es": "Sistemas de gestión",
+        "en": "Management systems",
+        "fr": "Systèmes de gestion"
+      },
+      "summary": {
+        "es": "Inventario, ventas y facturación hechos a la medida de tu operación.",
+        "en": "Inventory, sales and invoicing tailored to how you operate.",
+        "fr": "Inventaire, ventes et facturation adaptés à votre activité."
+      },
+      "includes": [
+        {
+          "es": "Funcionamiento con o sin internet",
+          "en": "Works online or offline",
+          "fr": "Fonctionne avec ou sans Internet"
+        },
+        {
+          "es": "Usuarios con distintos permisos",
+          "en": "Users with different permissions",
+          "fr": "Utilisateurs avec différents droits d’accès"
+        },
+        {
+          "es": "Reportes en Excel y PDF",
+          "en": "Excel and PDF reports",
+          "fr": "Rapports en Excel et PDF"
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "icon": "server",
+      "title": {
+        "es": "Backend, datos y servidores",
+        "en": "Backend, data and servers",
+        "fr": "Backend, données et serveurs"
+      },
+      "summary": {
+        "es": "La parte que no se ve: APIs, bases de datos y despliegue.",
+        "en": "The part you don’t see: APIs, databases and deployment.",
+        "fr": "La partie invisible : API, bases de données et déploiement."
+      },
+      "includes": [
+        {
+          "es": "APIs con Node.js y NestJS",
+          "en": "APIs with Node.js and NestJS",
+          "fr": "API avec Node.js et NestJS"
+        },
+        {
+          "es": "Mensajería con Apache Kafka",
+          "en": "Messaging with Apache Kafka",
+          "fr": "Messagerie avec Apache Kafka"
+        },
+        {
+          "es": "Servidores Linux con Docker y Nginx",
+          "en": "Linux servers with Docker and Nginx",
+          "fr": "Serveurs Linux avec Docker et Nginx"
+        }
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "id": "web",
+      "title": {
+        "es": "Presencia web",
+        "en": "Web presence",
+        "fr": "Présence web"
+      },
+      "audience": {
+        "es": "Para negocios que todavía no tienen sitio.",
+        "en": "For businesses that don’t have a website yet.",
+        "fr": "Pour les entreprises qui n’ont pas encore de site."
+      },
+      "price": null,
+      "priceNote": {
+        "es": "Cotización según alcance",
+        "en": "Quote based on scope",
+        "fr": "Devis selon l’ampleur du projet"
+      },
+      "includes": [
+        {
+          "es": "Sitio de varias secciones",
+          "en": "Multi-section website",
+          "fr": "Site à plusieurs sections"
+        },
+        {
+          "es": "Diseño para móvil y escritorio",
+          "en": "Mobile and desktop design",
+          "fr": "Conception pour mobile et ordinateur"
+        },
+        {
+          "es": "Botón directo a WhatsApp",
+          "en": "Direct WhatsApp button",
+          "fr": "Bouton direct vers WhatsApp"
+        },
+        {
+          "es": "Publicación en internet",
+          "en": "Published online",
+          "fr": "Mise en ligne"
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "title": {
+        "es": "App a medida",
+        "en": "Custom app",
+        "fr": "Appli sur mesure"
+      },
+      "audience": {
+        "es": "Para llevar tu operación al teléfono.",
+        "en": "To run your operation from your phone.",
+        "fr": "Pour gérer votre activité depuis votre téléphone."
+      },
+      "price": null,
+      "priceNote": {
+        "es": "Cotización según alcance",
+        "en": "Quote based on scope",
+        "fr": "Devis selon l’ampleur du projet"
+      },
+      "includes": [
+        {
+          "es": "App para Android y iOS",
+          "en": "Android and iOS app",
+          "fr": "Appli Android et iOS"
+        },
+        {
+          "es": "Backend y base de datos",
+          "en": "Backend and database",
+          "fr": "Backend et base de données"
+        },
+        {
+          "es": "Panel de administración",
+          "en": "Admin panel",
+          "fr": "Panneau d’administration"
+        },
+        {
+          "es": "Archivos de instalación listos",
+          "en": "Ready-to-install files",
+          "fr": "Fichiers d’installation prêts"
+        }
+      ],
+      "featured": true
+    }
+  ]
+}

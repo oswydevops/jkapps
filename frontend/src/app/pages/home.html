@@ -1,0 +1,93 @@
+<div class="page">
+  <section class="hero">
+    <div class="copy">
+      <p class="pill">{{ t().home.pill }}</p>
+      <h1>
+        {{ t().home.title[0] }} <span class="hot">{{ t().home.title[1] }}</span>
+      </h1>
+      <p class="lead">
+        {{ t().home.lead }}
+      </p>
+      <div class="actions">
+        <a [href]="whatsapp" target="_blank" rel="noopener" class="btn"
+          ><app-icon name="whatsapp" />{{ t().shell.quote }}</a
+        >
+        <a routerLink="/apps" class="link">{{ t().home.seeApps }} <app-swap-icon /></a>
+      </div>
+    </div>
+    <div class="scene">
+      <app-scene-3d scene="builder" [label]="t().home.laptop" />
+    </div>
+  </section>
+
+  @if (api.servicesResource.error()) {
+    <app-load-error what="services" [resource]="api.servicesResource" />
+  }
+  <section class="card services" [attr.aria-label]="t().shell.services">
+    <ul>
+      @for (service of api.services().services; track service.id) {
+        <li>
+          <span class="ring"><app-icon [name]="service.icon" /></span>
+          <h2>{{ service.title }}</h2>
+          <p class="muted">{{ service.summary }}</p>
+        </li>
+      }
+    </ul>
+    <a routerLink="/servicios" class="link">{{ t().home.seeServices }} <app-swap-icon /></a>
+  </section>
+
+  <section class="apps" aria-labelledby="apps-title">
+    <h2 id="apps-title">
+      {{ t().home.apps[0] }} <span class="hot">{{ t().home.apps[1] }}</span>
+    </h2>
+    @if (api.appsResource.error()) {
+      <app-load-error what="apps" [resource]="api.appsResource" />
+    }
+    <ul>
+      @for (app of api.apps(); track app.slug) {
+        <li class="card">
+          <div class="title">
+            <img [src]="app.icon" alt="" width="76" height="76" />
+            <div>
+              <h3>
+                <a [routerLink]="['/apps', app.slug]">{{ app.name }}</a>
+              </h3>
+              <p class="muted">{{ app.tagline }}</p>
+            </div>
+          </div>
+          @if (app.status === 'soon') {
+            <app-soon-notice [name]="app.name" />
+          } @else {
+            <div class="downloads">
+              @for (platform of app.platforms; track platform.id) {
+                <app-download-button [platform]="platform" [appName]="app.name" />
+              }
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="grow">
+    <div class="mascot">
+      <app-scene-3d scene="mascot" [label]="t().home.mascot" />
+    </div>
+    <div>
+      <h2>
+        {{ t().home.steps[0] }} <span class="hot">{{ t().home.steps[1] }}</span>
+      </h2>
+      <ol>
+        @for (step of t().home.stepList; track $index) {
+          <li>
+            <b>{{ $index + 1 }}</b>
+            <div>
+              <h3>{{ step.title }}</h3>
+              <p class="muted">{{ step.text }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+</div>

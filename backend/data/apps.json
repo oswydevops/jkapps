@@ -1,0 +1,210 @@
+[
+  {
+    "slug": "facturo",
+    "name": "Facturo",
+    "status": "available",
+    "tagline": {
+      "es": "Facturación para talleres mecánicos",
+      "en": "Invoicing for auto repair shops",
+      "fr": "Facturation pour ateliers mécaniques"
+    },
+    "description": {
+      "es": "Presupuestos, órdenes de trabajo y facturas desde el móvil, pensados para talleres en Ontario, Quebec y Alberta.",
+      "en": "Estimates, work orders and invoices from your phone, designed for shops in Ontario, Quebec and Alberta.",
+      "fr": "Soumissions, bons de travail et factures depuis votre téléphone, pensés pour les ateliers de l’Ontario, du Québec et de l’Alberta."
+    },
+    "version": "1.0 beta",
+    "icon": "/icons/facturo.webp",
+    "category": {
+      "es": "Facturación",
+      "en": "Invoicing",
+      "fr": "Facturation"
+    },
+    "languages": {
+      "es": [
+        "Español",
+        "Inglés",
+        "Francés"
+      ],
+      "en": [
+        "Spanish",
+        "English",
+        "French"
+      ],
+      "fr": [
+        "Espagnol",
+        "Anglais",
+        "Français"
+      ]
+    },
+    "features": [
+      {
+        "title": {
+          "es": "Del presupuesto a la factura",
+          "en": "From estimate to invoice",
+          "fr": "De la soumission à la facture"
+        },
+        "text": {
+          "es": "Cada trabajo avanza de presupuesto a orden y de orden a factura, sin volver a escribir los datos.",
+          "en": "Each job moves from estimate to work order to invoice without retyping anything.",
+          "fr": "Chaque travail passe de la soumission au bon de travail, puis à la facture, sans ressaisir les données."
+        }
+      },
+      {
+        "title": {
+          "es": "Clientes, equipo e inventario",
+          "en": "Customers, team and inventory",
+          "fr": "Clients, équipe et inventaire"
+        },
+        "text": {
+          "es": "Fichas de clientes, técnicos con su propio acceso y control de piezas en el mismo lugar.",
+          "en": "Customer records, technicians with their own login and parts tracking, all in one place.",
+          "fr": "Fiches clients, techniciens avec leur propre accès et suivi des pièces au même endroit."
+        }
+      },
+      {
+        "title": {
+          "es": "Cobros y recibos en PDF",
+          "en": "Payments and PDF receipts",
+          "fr": "Paiements et reçus en PDF"
+        },
+        "text": {
+          "es": "Registra el método de pago y entrega el recibo o la garantía en PDF.",
+          "en": "Record the payment method and hand over the receipt or warranty as a PDF.",
+          "fr": "Enregistrez le mode de paiement et remettez le reçu ou la garantie en PDF."
+        }
+      },
+      {
+        "title": {
+          "es": "Copias de seguridad",
+          "en": "Backups",
+          "fr": "Sauvegardes"
+        },
+        "text": {
+          "es": "Guarda y restaura toda la información del taller cuando lo necesites.",
+          "en": "Save and restore all your shop’s data whenever you need to.",
+          "fr": "Sauvegardez et restaurez toutes les données de l’atelier quand vous en avez besoin."
+        }
+      }
+    ],
+    "platforms": [
+      {
+        "id": "android",
+        "requirement": {
+          "es": "Android 7.0 o superior",
+          "en": "Android 7.0 or later",
+          "fr": "Android 7.0 ou version ultérieure"
+        },
+        "note": {
+          "es": "Al abrir el archivo, Android te pedirá permiso para instalar aplicaciones desde tu navegador. Acéptalo y continúa con la instalación.",
+          "en": "When you open the file, Android will ask for permission to install apps from your browser. Allow it and continue with the installation.",
+          "fr": "À l’ouverture du fichier, Android vous demandera l’autorisation d’installer des applications depuis votre navigateur. Acceptez et poursuivez l’installation."
+        }
+      },
+      {
+        "id": "ios",
+        "requirement": "iPhone",
+        "disabled": true
+      }
+    ]
+  },
+  {
+    "slug": "fleetora",
+    "name": "Fleetora",
+    "status": "soon",
+    "tagline": {
+      "es": "Cada viaje bajo control",
+      "en": "Every trip under control",
+      "fr": "Chaque trajet sous contrôle"
+    },
+    "description": {
+      "es": "Gestión de flotas de camiones con una vista para la administración y otra para el chofer.",
+      "en": "Truck fleet management with one view for the office and another for the driver.",
+      "fr": "Gestion de flottes de camions avec une vue pour l’administration et une autre pour le chauffeur."
+    },
+    "version": "1.0.0",
+    "icon": "/icons/fleetora.svg",
+    "category": {
+      "es": "Logística",
+      "en": "Logistics",
+      "fr": "Logistique"
+    },
+    "languages": {
+      "es": [
+        "Español",
+        "Inglés",
+        "Francés"
+      ],
+      "en": [
+        "Spanish",
+        "English",
+        "French"
+      ],
+      "fr": [
+        "Espagnol",
+        "Anglais",
+        "Français"
+      ]
+    },
+    "features": [
+      {
+        "title": {
+          "es": "Panel operativo",
+          "en": "Operations dashboard",
+          "fr": "Tableau de bord"
+        },
+        "text": {
+          "es": "Camiones, choferes, viajes e incidencias del día en una sola pantalla.",
+          "en": "The day’s trucks, drivers, trips and incidents on a single screen.",
+          "fr": "Les camions, chauffeurs, trajets et incidents du jour sur un seul écran."
+        }
+      },
+      {
+        "title": {
+          "es": "Mapa con GPS",
+          "en": "GPS map",
+          "fr": "Carte GPS"
+        },
+        "text": {
+          "es": "Sigue la posición de los camiones mientras el viaje está en curso.",
+          "en": "Follow each truck’s position while the trip is in progress.",
+          "fr": "Suivez la position des camions pendant que le trajet est en cours."
+        }
+      },
+      {
+        "title": {
+          "es": "Reportes del chofer",
+          "en": "Driver reports",
+          "fr": "Rapports du chauffeur"
+        },
+        "text": {
+          "es": "Gastos e incidencias con foto, enviados desde la carretera.",
+          "en": "Expenses and incidents with photos, sent from the road.",
+          "fr": "Dépenses et incidents avec photo, envoyés depuis la route."
+        }
+      },
+      {
+        "title": {
+          "es": "Asignación de viajes",
+          "en": "Trip assignment",
+          "fr": "Attribution des trajets"
+        },
+        "text": {
+          "es": "Crea el viaje, elige camión y chofer, y sigue su estado hasta que se completa.",
+          "en": "Create the trip, choose a truck and driver, and follow its status until it is completed.",
+          "fr": "Créez le trajet, choisissez le camion et le chauffeur, puis suivez son état jusqu’à la fin."
+        }
+      }
+    ],
+    "platforms": [
+      {
+        "id": "android",
+        "requirement": "Android"
+      },
+      {
+        "id": "ios",
+        "requirement": "iPhone"
+      }
+    ]
+  }
+]
