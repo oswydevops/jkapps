@@ -94,7 +94,7 @@ export class CatalogService {
       available,
       sizeBytes: file?.size ?? null,
       downloadUrl: available
-        ? (platform.url ?? `/api/apps/${app.slug}/download/${platform.id}`)
+        ? `/api/apps/${app.slug}/download/${platform.id}`
         : null,
     };
   }

@@ -62,7 +62,9 @@ describe('CatalogService', () => {
   it('da prioridad al enlace de la tienda', async () => {
     await configure({ url: 'https://play.example/demo' });
     const [view] = await service.listApps();
-    expect(view.platforms[0].downloadUrl).toBe('https://play.example/demo');
+    expect(view.platforms[0].downloadUrl).toBe(
+      '/api/apps/demo/download/android',
+    );
     expect(await service.resolveDownload('demo', 'android')).toEqual({
       kind: 'redirect',
       url: 'https://play.example/demo',
