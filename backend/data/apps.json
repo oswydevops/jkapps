@@ -90,6 +90,7 @@
     "platforms": [
       {
         "id": "android",
+        "url": "https://github.com/oswydevops/facturoreleases/releases/latest/download/Facturo-Beta-v1.0.apk",
         "requirement": {
           "es": "Android 7.0 o superior",
           "en": "Android 7.0 or later",
