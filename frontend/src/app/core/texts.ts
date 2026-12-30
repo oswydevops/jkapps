@@ -26,16 +26,21 @@ const es = {
   },
   home: {
     pill: 'Soluciones informáticas',
-    title: ['Software hecho', 'para tu negocio'],
+    title: ['Software hecho para tu', 'negocio'],
     lead: 'Creamos aplicaciones móviles, sitios web y sistemas de gestión a tu medida.',
     seeApps: 'Ver aplicaciones',
+    perks: [
+      ['Android y iOS', 'Un solo desarrollo'],
+      ['Dominio propio', 'Sitios publicados'],
+      ['WhatsApp', 'Trato directo'],
+    ],
     laptop:
       'Laptop en 3D con una página a medio armar. Se gira arrastrando y sus bloques se levantan al pasar el cursor.',
     seeServices: 'Ver servicios y ofertas',
     apps: ['Apps que ya', 'construimos'],
     mascot:
       'Mascota de J.K Apps: una laptop sonriente en 3D que te sigue con la mirada y salta cuando la tocas.',
-    steps: ['De la idea', 'a tenerlo funcionando'],
+    steps: ['De la idea a tenerlo', 'funcionando'],
     stepList: [
       { title: 'Conversamos', text: 'Nos cuentas cómo trabajas hoy y qué quieres resolver.' },
       { title: 'Diseñamos', text: 'Ves las pantallas y las corriges antes de programar.' },
@@ -44,7 +49,7 @@ const es = {
     ],
   },
   services: {
-    title: ['Servicios', 'y ofertas'],
+    title: ['Servicios y', 'ofertas'],
     lead: 'Construimos la parte que ven tus clientes y la que mueve tu negocio por dentro. Elige un punto de partida y lo ajustamos a lo que necesitas.',
     offers: 'Ofertas',
     custom: 'A tu medida',
@@ -52,7 +57,7 @@ const es = {
     tech: 'Trabajamos con',
   },
   apps: {
-    title: ['Descarga', 'nuestras apps'],
+    title: ['Descarga nuestras', 'apps'],
     lead: 'Baja el instalador para Android directamente desde aquí, sin registro.',
     more: (app: string) => `Funciones e instalación de ${app}`,
     phone: (app: string) =>
@@ -63,6 +68,7 @@ const es = {
     category: 'Categoría',
     languages: 'Idiomas',
     megabytes: 'MB',
+    where: 'Disponibilidad por país',
     install: (system: string) => `Cómo instalar en ${system}`,
     missing: 'No encontramos esa aplicación',
     missingText: 'Puede que el enlace esté mal escrito o que ya no se publique.',
@@ -72,6 +78,10 @@ const es = {
     soonText: (app: string) => `${app} está en camino para Android y iOS.`,
     downloadFor: 'Descargar para',
     download: (app: string, system: string) => `Descargar ${app} para ${system}`,
+    checking: 'Comprobando…',
+    slow: 'Está tardando, espera…',
+    failed: 'No se pudo iniciar',
+    retry: 'Reintentar',
     started: 'Descarga iniciada',
   },
   notFound: {
@@ -113,16 +123,21 @@ const en: Texts = {
   },
   home: {
     pill: 'IT solutions',
-    title: ['Software built', 'for your business'],
+    title: ['Software built for your', 'business'],
     lead: 'We create mobile apps, websites and management systems tailored to you.',
     seeApps: 'See our apps',
+    perks: [
+      ['Android and iOS', 'A single build'],
+      ['Your own domain', 'Published websites'],
+      ['WhatsApp', 'Talk to us directly'],
+    ],
     laptop:
       '3D laptop with a half-built page. Drag to rotate it; its blocks lift as the cursor passes over them.',
     seeServices: 'See services and offers',
-    apps: ['Apps we have', 'already built'],
+    apps: ['Apps we have already', 'built'],
     mascot:
       'J.K Apps mascot: a smiling 3D laptop that follows you with its eyes and jumps when you tap it.',
-    steps: ['From idea', 'to up and running'],
+    steps: ['From idea to up and', 'running'],
     stepList: [
       { title: 'We talk', text: 'You tell us how you work today and what you want to solve.' },
       { title: 'We design', text: 'You see the screens and correct them before we start coding.' },
@@ -131,7 +146,7 @@ const en: Texts = {
     ],
   },
   services: {
-    title: ['Services', 'and offers'],
+    title: ['Services and', 'offers'],
     lead: 'We build the part your customers see and the part that runs your business behind the scenes. Pick a starting point and we will adapt it to what you need.',
     offers: 'Offers',
     custom: 'Tailored to you',
@@ -139,7 +154,7 @@ const en: Texts = {
     tech: 'We work with',
   },
   apps: {
-    title: ['Download', 'our apps'],
+    title: ['Download our', 'apps'],
     lead: 'Get the Android installer right here, no sign-up needed.',
     more: (app) => `${app} features and installation`,
     phone: (app) => `3D phone with a recreation of the ${app} screen. Drag to rotate it.`,
@@ -149,6 +164,7 @@ const en: Texts = {
     category: 'Category',
     languages: 'Languages',
     megabytes: 'MB',
+    where: 'Availability by country',
     install: (system) => `How to install on ${system}`,
     missing: 'We could not find that app',
     missingText: 'The link may be mistyped, or the app may no longer be published.',
@@ -158,6 +174,10 @@ const en: Texts = {
     soonText: (app) => `${app} is on its way to Android and iOS.`,
     downloadFor: 'Download for',
     download: (app, system) => `Download ${app} for ${system}`,
+    checking: 'Checking…',
+    slow: 'Taking a while, hold on…',
+    failed: 'Couldn’t start',
+    retry: 'Try again',
     started: 'Download started',
   },
   notFound: {
@@ -197,16 +217,21 @@ const fr: Texts = {
   },
   home: {
     pill: 'Solutions informatiques',
-    title: ['Des logiciels faits', 'pour votre métier'],
+    title: ['Des logiciels faits pour votre', 'métier'],
     lead: 'Nous créons des applications mobiles, des sites web et des systèmes de gestion sur mesure.',
     seeApps: 'Voir les applications',
+    perks: [
+      ['Android et iOS', 'Un seul développement'],
+      ['Votre domaine', 'Sites mis en ligne'],
+      ['WhatsApp', 'Contact direct'],
+    ],
     laptop:
       'Ordinateur portable en 3D avec une page en construction. Faites-le glisser pour le tourner ; ses blocs se soulèvent au passage du curseur.',
     seeServices: 'Voir les services et offres',
-    apps: ['Les applis que nous avons', 'déjà créées'],
+    apps: ['Les applis que nous avons déjà', 'créées'],
     mascot:
       'Mascotte de J.K Apps : un ordinateur portable souriant en 3D qui vous suit du regard et saute quand vous le touchez.',
-    steps: ['De l’idée', 'à la mise en service'],
+    steps: ['De l’idée à la mise en', 'service'],
     stepList: [
       {
         title: 'Nous discutons',
@@ -227,7 +252,7 @@ const fr: Texts = {
     ],
   },
   services: {
-    title: ['Services', 'et offres'],
+    title: ['Services et', 'offres'],
     lead: 'Nous construisons ce que voient vos clients et ce qui fait tourner votre entreprise en coulisses. Choisissez un point de départ et nous l’adaptons à vos besoins.',
     offers: 'Offres',
     custom: 'Sur mesure',
@@ -235,7 +260,7 @@ const fr: Texts = {
     tech: 'Nous travaillons avec',
   },
   apps: {
-    title: ['Téléchargez', 'nos applis'],
+    title: ['Téléchargez nos', 'applis'],
     lead: 'Obtenez l’installateur Android directement ici, sans inscription.',
     more: (app) => `Fonctions et installation de ${app}`,
     phone: (app) =>
@@ -246,6 +271,7 @@ const fr: Texts = {
     category: 'Catégorie',
     languages: 'Langues',
     megabytes: 'Mo',
+    where: 'Disponibilité par pays',
     install: (system) => `Comment installer sur ${system}`,
     missing: 'Nous n’avons pas trouvé cette application',
     missingText: 'Le lien est peut-être mal écrit ou l’application n’est plus publiée.',
@@ -255,6 +281,10 @@ const fr: Texts = {
     soonText: (app) => `${app} arrive sur Android et iOS.`,
     downloadFor: 'Télécharger pour',
     download: (app, system) => `Télécharger ${app} pour ${system}`,
+    checking: 'Vérification…',
+    slow: 'Un peu long, patientez…',
+    failed: 'Échec du démarrage',
+    retry: 'Réessayer',
     started: 'Téléchargement lancé',
   },
   notFound: {

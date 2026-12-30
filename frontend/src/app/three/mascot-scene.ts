@@ -9,7 +9,7 @@ import {
   ShapeGeometry,
   SphereGeometry,
 } from 'three';
-import { buildLaptop, castShadows, clay, dressScene } from './laptop';
+import { buildLaptop, castShadows, satin, copper, dressScene, LIME, pedestal } from './laptop';
 import { roundedShape, slab } from './shapes';
 import { Stage } from './stage';
 
@@ -33,12 +33,12 @@ export class MascotScene extends Stage {
     dressScene(this.scene);
 
     const glow = new MeshStandardMaterial({
-      color: 0x9fe0f5,
-      emissive: 0x4fb4d8,
-      emissiveIntensity: 0.4,
+      color: 0xd9efc4,
+      emissive: 0x9fce62,
+      emissiveIntensity: 0.32,
       roughness: 0.6,
     });
-    const { root, screen } = buildLaptop(0x3a86bd, 0x1d4a68, glow);
+    const { root, screen } = buildLaptop(0x2a3b33, 0x15211b, glow);
     this.model.add(root);
 
     const ink = new MeshStandardMaterial({ color: 0x0a1218, roughness: 0.12 });
@@ -60,7 +60,7 @@ export class MascotScene extends Stage {
       .quadraticCurveTo(0, -0.04, 0.3, 0.07)
       .quadraticCurveTo(0.22, -0.3, 0, -0.3)
       .quadraticCurveTo(-0.22, -0.3, -0.3, 0.07);
-    const lips = new Mesh(new ShapeGeometry(smile, 24), new MeshBasicMaterial({ color: 0x1c1420 }));
+    const lips = new Mesh(new ShapeGeometry(smile, 24), new MeshBasicMaterial({ color: 0x0b1a12 }));
     const tongue = new Shape()
       .moveTo(-0.17, -0.19)
       .quadraticCurveTo(0, -0.06, 0.17, -0.19)
@@ -68,7 +68,7 @@ export class MascotScene extends Stage {
       .quadraticCurveTo(-0.1, -0.285, -0.17, -0.19);
     const pink = new Mesh(
       new ShapeGeometry(tongue, 20),
-      new MeshBasicMaterial({ color: 0xf07a5e }),
+      new MeshBasicMaterial({ color: 0xd98a5c }),
     );
     pink.position.z = 0.004;
     this.mouth.add(lips, pink);
@@ -81,7 +81,7 @@ export class MascotScene extends Stage {
         height / 2,
         0,
       );
-      const bar = new Mesh(geometry, clay(0x23699b));
+      const bar = new Mesh(geometry, satin(0x3d7a55));
       bar.position.set(0.64 + i * 0.23, -0.84, 0.07);
       this.bars.push(bar);
       screen.add(bar);
@@ -109,14 +109,14 @@ export class MascotScene extends Stage {
         bevelThickness: 0.04,
         bevelSegments: 5,
       }),
-      clay(0xef6a2e, 0.36),
+      satin(LIME, 0.36, 0.1),
     );
     this.arrow.position.set(0.72, 0.78, 0.52);
     this.model.add(this.arrow);
     [0.18, 0.3, 0.46].forEach((height, i) => {
       const bar = new Mesh(
         slab(roundedShape(0.26, height, 0.04), 0.2, 0.02).translate(0, height / 2, 0),
-        clay(0xf58a52, 0.4),
+        copper(),
       );
       bar.position.set(0.62 + i * 0.36, 0.15, 0.86);
       this.bars.push(bar);
@@ -124,7 +124,9 @@ export class MascotScene extends Stage {
     });
 
     castShadows(this.model);
-    this.scene.add(this.model);
+    const stand = pedestal(2.75, 0.5, 5);
+    stand.position.y = -0.115;
+    this.scene.add(this.model, stand);
     addEventListener(
       'pointermove',
       (e) => {
@@ -140,9 +142,9 @@ export class MascotScene extends Stage {
   }
 
   protected override onResize(aspect: number): void {
-    const distance = Math.max(8.6, 8.6 * (1.15 / aspect));
-    this.camera.position.set(0, 0.34 * distance, 0.94 * distance);
-    this.camera.lookAt(0, 0.96, 0);
+    const distance = Math.max(10, 10 * (1.14 / aspect));
+    this.camera.position.set(0, 0.27 * distance, 0.96 * distance);
+    this.camera.lookAt(0, 0.72, 0);
   }
 
   protected override onTap(): void {

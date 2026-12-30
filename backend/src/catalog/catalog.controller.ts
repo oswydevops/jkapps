@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Query, Res } from '@nestjs/common';
+import { Controller, Get, Header, Param, Query, Res } from '@nestjs/common';
 import type { Response } from 'express';
 import { CatalogService } from './catalog.service.js';
 import { parseLang } from './localize.js';
@@ -20,6 +20,15 @@ export class CatalogController {
   @Get('services')
   services(@Query('lang') lang: unknown) {
     return this.catalog.getServices(parseLang(lang));
+  }
+
+  @Get('apps/:slug/download/:platform/check')
+  @Header('Cache-Control', 'no-store')
+  async check(
+    @Param('slug') slug: string,
+    @Param('platform') platform: string,
+  ): Promise<{ ready: boolean }> {
+    return { ready: await this.catalog.isDownloadReady(slug, platform) };
   }
 
   @Get('apps/:slug/download/:platform')

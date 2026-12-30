@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Api } from '../core/api';
 import { I18n } from '../core/i18n';
 import { DownloadButton } from '../ui/download-button';
+import { Halo } from '../ui/halo';
 import { LoadError } from '../ui/load-error';
 import { Scene3d, screenOf } from '../ui/scene-3d';
 import { SoonNotice } from '../ui/soon-notice';
@@ -10,11 +11,11 @@ import { SwapIcon } from '../ui/swap-icon';
 
 @Component({
   selector: 'app-apps',
-  imports: [RouterLink, DownloadButton, SwapIcon, LoadError, Scene3d, SoonNotice],
+  imports: [RouterLink, Halo, DownloadButton, SwapIcon, LoadError, Scene3d, SoonNotice],
   template: `
     <header class="wrap page-head">
       <h1>
-        {{ t().apps.title[0] }} <span class="hot">{{ t().apps.title[1] }}</span>
+        {{ t().apps.title[0] }} <span class="script">{{ t().apps.title[1] }}</span>
       </h1>
       <p class="lead">{{ t().apps.lead }}</p>
     </header>
@@ -28,7 +29,7 @@ import { SwapIcon } from '../ui/swap-icon';
         <app-load-error what="apps" [resource]="api.appsResource" />
       }
       @for (app of available(); track app.slug) {
-        <article class="card main">
+        <article class="card main rise">
           <div class="copy">
             <img
               [src]="app.icon"
@@ -56,6 +57,7 @@ import { SwapIcon } from '../ui/swap-icon';
           </div>
           @if (screenOf(app.slug); as screen) {
             <div class="phone" [style.view-transition-name]="'telefono-' + app.slug">
+              <app-halo />
               <app-scene-3d [scene]="screen" [label]="t().apps.phone(app.name)" />
             </div>
           }
@@ -98,9 +100,14 @@ import { SwapIcon } from '../ui/swap-icon';
       grid-template-columns: 1.1fr 1fr;
       align-items: center;
       overflow: hidden;
-      background:
-        radial-gradient(30rem 30rem at 78% 50%, rgb(22 150 190 / 0.45), transparent 72%),
-        linear-gradient(165deg, rgb(32 104 132 / 0.34), rgb(5 38 54 / 0.55) 70%);
+    }
+    @media (min-width: 821px) {
+      .main:nth-of-type(even) .phone {
+        order: -1;
+      }
+      .main:nth-of-type(even) .copy {
+        padding-inline: 24px clamp(26px, 4vw, 56px);
+      }
     }
     .copy {
       padding: clamp(26px, 4vw, 56px);
@@ -110,7 +117,7 @@ import { SwapIcon } from '../ui/swap-icon';
       border-radius: 24px;
     }
     h2 {
-      font-size: clamp(2.2rem, 3.4vw, 3rem);
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
     }
     .main h2 {
       margin-top: 24px;
@@ -118,12 +125,15 @@ import { SwapIcon } from '../ui/swap-icon';
     .pill {
       margin: 14px 0 10px;
     }
+    h2 a {
+      transition: color 0.2s;
+    }
     h2 a:hover {
-      color: var(--ember);
+      color: var(--lime);
     }
     .tag {
       margin: 6px 0 14px;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 500;
     }
     .soft {
@@ -137,6 +147,9 @@ import { SwapIcon } from '../ui/swap-icon';
       margin: 30px 0 18px;
     }
     .phone {
+      --ring: 430px;
+      position: relative;
+      z-index: 0;
       height: 620px;
     }
     .next {

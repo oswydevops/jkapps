@@ -10,7 +10,18 @@ import {
   TorusGeometry,
   Vector3,
 } from 'three';
-import { SCREEN_H, SCREEN_W, buildLaptop, castShadows, clay, dressScene, tile } from './laptop';
+import {
+  SCREEN_H,
+  SCREEN_W,
+  buildLaptop,
+  castShadows,
+  satin,
+  copper,
+  dressScene,
+  LIME,
+  pedestal,
+  tile,
+} from './laptop';
 import { drawMark } from './shapes';
 import { Stage } from './stage';
 
@@ -27,7 +38,7 @@ function lines(ctx: Ctx, x: number, y: number, widths: number[], color: string, 
 }
 
 function picture(ctx: Ctx, w: number, h: number): void {
-  ctx.fillStyle = '#8fdcf5';
+  ctx.fillStyle = '#cfe9b4';
   ctx.beginPath();
   ctx.moveTo(w * 0.16, h * 0.76);
   ctx.lineTo(w * 0.4, h * 0.38);
@@ -36,7 +47,7 @@ function picture(ctx: Ctx, w: number, h: number): void {
   ctx.lineTo(w * 0.86, h * 0.76);
   ctx.closePath();
   ctx.fill();
-  ctx.fillStyle = '#f2703a';
+  ctx.fillStyle = '#c6f24e';
   ctx.beginPath();
   ctx.arc(w * 0.7, h * 0.27, w * 0.075, 0, 7);
   ctx.fill();
@@ -69,18 +80,18 @@ export class BuilderScene extends Stage {
     dressScene(this.scene);
 
     const laptop = buildLaptop(
-      0x4a83ab,
-      0x1f4d69,
-      new MeshStandardMaterial({ color: 0x0c2c40, roughness: 0.7 }),
+      0x2a3b33,
+      0x15211b,
+      new MeshStandardMaterial({ color: 0x0a1a13, roughness: 0.7 }),
     );
     this.screen = laptop.screen;
     this.model.add(laptop.root);
 
-    const dark = 0x1c5272;
-    const pale = '#9bd3ea';
+    const dark = 0x23483a;
+    const pale = '#b9d6b4';
     this.addBlock(
       tile(1.94, 0.46, dark, (ctx, _w, h) => {
-        ctx.fillStyle = '#f2703a';
+        ctx.fillStyle = '#c6f24e';
         ctx.beginPath();
         ctx.arc(h * 0.5, h * 0.5, h * 0.2, 0, 7);
         ctx.fill();
@@ -95,9 +106,7 @@ export class BuilderScene extends Stage {
       -0.26,
     );
     this.addBlock(
-      tile(0.88, 0.94, 0xe4602a, (ctx, w, h) =>
-        drawMark(ctx, w * 0.17, h * 0.19, w * 0.66, '#ffffff'),
-      ),
+      tile(0.88, 0.94, LIME, (ctx, w, h) => drawMark(ctx, w * 0.03, h * 0.06, w * 0.94, '#0a2118')),
       0.1,
       -0.26,
     );
@@ -111,7 +120,7 @@ export class BuilderScene extends Stage {
     );
     this.addBlock(
       tile(0.72, 0.56, dark, (ctx) => {
-        ctx.fillStyle = '#8fdcf5';
+        ctx.fillStyle = '#cfe9b4';
         [60, 100, 140].forEach((bar, i) => {
           ctx.beginPath();
           ctx.roundRect(50 + i * 62, 175 - bar, 40, bar, 8);
@@ -122,11 +131,11 @@ export class BuilderScene extends Stage {
       -0.45,
     );
 
-    const image = tile(0.72, 0.72, 0x17506d, picture);
-    image.position.set(-1.3, 0.34, 1.75);
+    const image = tile(0.72, 0.72, 0x1d3f32, picture);
+    image.position.set(-1.45, 0.44, 1.75);
     image.rotation.y = 0.3;
-    const dial = tile(0.66, 0.66, 0x2b6f91);
-    const ring = new Mesh(new TorusGeometry(0.19, 0.05, 14, 40), clay(0xf2703a, 0.35));
+    const dial = tile(0.66, 0.66, 0x2c5443);
+    const ring = new Mesh(new TorusGeometry(0.19, 0.05, 14, 40), copper());
     ring.position.z = 0.09;
     dial.add(ring);
     dial.position.set(2.1, 0.5, 0.75);
@@ -151,14 +160,16 @@ export class BuilderScene extends Stage {
         bevelThickness: 0.035,
         bevelSegments: 5,
       }),
-      clay(0xffffff, 0.3),
+      satin(0xffffff, 0.3),
     );
     this.arrow.scale.setScalar(0.78);
     this.screen.add(this.arrow);
 
     castShadows(this.model);
     this.yaw = this.still ? REST : REST - 0.7;
-    this.scene.add(this.model);
+    const stand = pedestal(2.75, 0.62, 5);
+    stand.position.y = -0.115;
+    this.scene.add(this.model, stand);
     this.start();
   }
 
@@ -168,9 +179,9 @@ export class BuilderScene extends Stage {
   }
 
   protected override onResize(aspect: number): void {
-    const distance = Math.max(8.7, 8.7 * (1.2 / aspect));
-    this.camera.position.set(0, 0.34 * distance, 0.94 * distance);
-    this.camera.lookAt(0, 0.92, 0);
+    const distance = Math.max(9.6, 9.6 * (1.16 / aspect));
+    this.camera.position.set(0, 0.27 * distance, 0.96 * distance);
+    this.camera.lookAt(0, 0.84, 0);
   }
 
   protected override update(delta: number, time: number): void {
@@ -199,7 +210,7 @@ export class BuilderScene extends Stage {
       block.group.position.set(x, y + drop * 0.5, 0.06 + block.lift * 0.17 + drop * 1.5);
     });
     this.floating.forEach((group, i) => {
-      group.position.y = (i ? 0.5 : 0.34) + (this.still ? 0 : Math.sin(time * 1.1 + i * 2) * 0.07);
+      group.position.y = (i ? 0.56 : 0.44) + (this.still ? 0 : Math.sin(time * 1.1 + i * 2) * 0.07);
       group.rotation.z = this.still ? 0 : Math.sin(time * 0.8 + i) * 0.05;
     });
     this.canvas.style.cursor = this.dragging ? 'grabbing' : 'grab';

@@ -4,13 +4,14 @@ import { Api } from '../core/api';
 import { I18n } from '../core/i18n';
 import { PLATFORM_NAMES } from '../core/models';
 import { DownloadButton } from '../ui/download-button';
+import { Halo } from '../ui/halo';
 import { LoadError } from '../ui/load-error';
 import { Scene3d, screenOf } from '../ui/scene-3d';
 import { SoonNotice } from '../ui/soon-notice';
 
 @Component({
   selector: 'app-detail',
-  imports: [RouterLink, DownloadButton, LoadError, Scene3d, SoonNotice],
+  imports: [RouterLink, Halo, DownloadButton, LoadError, Scene3d, SoonNotice],
   template: `
     @if (app(); as app) {
       <header class="wrap head">
@@ -40,6 +41,7 @@ import { SoonNotice } from '../ui/soon-notice';
         </div>
         @if (screen(); as screen) {
           <div class="phone" [style.view-transition-name]="'telefono-' + app.slug">
+            <app-halo />
             <app-scene-3d [scene]="screen" [label]="t().apps.phone(app.name)" />
           </div>
         }
@@ -87,6 +89,12 @@ import { SoonNotice } from '../ui/soon-notice';
             }
           </dl>
         </aside>
+        @if (app.availability) {
+          <div class="install card">
+            <h2>{{ t().apps.where }}</h2>
+            <p>{{ app.availability }}</p>
+          </div>
+        }
         @for (platform of notes(); track platform.id) {
           <div class="install card">
             <h2>{{ t().apps.install(names[platform.id]) }}</h2>
@@ -132,8 +140,10 @@ import { SoonNotice } from '../ui/soon-notice';
       margin-top: 32px;
     }
     .phone {
-      height: 620px;
-      background: radial-gradient(closest-side, rgb(22 150 190 / 0.42), transparent);
+      --ring: 470px;
+      position: relative;
+      z-index: 0;
+      height: 640px;
     }
     .body {
       display: grid;

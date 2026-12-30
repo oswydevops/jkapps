@@ -10,9 +10,9 @@
       "fr": "Facturation pour ateliers mécaniques"
     },
     "description": {
-      "es": "Presupuestos, órdenes de trabajo y facturas desde el móvil, pensados para talleres en Ontario, Quebec y Alberta.",
-      "en": "Estimates, work orders and invoices from your phone, designed for shops in Ontario, Quebec and Alberta.",
-      "fr": "Soumissions, bons de travail et factures depuis votre téléphone, pensés pour les ateliers de l’Ontario, du Québec et de l’Alberta."
+      "es": "Presupuestos, órdenes de trabajo y facturas desde el móvil, pensados para talleres de todo Canadá.",
+      "en": "Estimates, work orders and invoices from your phone, designed for shops across Canada.",
+      "fr": "Soumissions, bons de travail et factures depuis votre téléphone, pensés pour les ateliers de tout le Canada."
     },
     "version": "1.0 beta",
     "icon": "/icons/facturo.webp",
@@ -22,21 +22,9 @@
       "fr": "Facturation"
     },
     "languages": {
-      "es": [
-        "Español",
-        "Inglés",
-        "Francés"
-      ],
-      "en": [
-        "Spanish",
-        "English",
-        "French"
-      ],
-      "fr": [
-        "Espagnol",
-        "Anglais",
-        "Français"
-      ]
+      "es": ["Español", "Inglés", "Francés"],
+      "en": ["Spanish", "English", "French"],
+      "fr": ["Espagnol", "Anglais", "Français"]
     },
     "features": [
       {
@@ -88,6 +76,11 @@
         }
       }
     ],
+    "availability": {
+      "es": "Por ahora, Facturo solo funciona en Canadá, en cualquier ciudad del país.",
+      "en": "For now, Facturo only works in Canada, in any city in the country.",
+      "fr": "Pour le moment, Facturo fonctionne uniquement au Canada, dans toutes les villes du pays."
+    },
     "platforms": [
       {
         "id": "android",
@@ -133,21 +126,9 @@
       "fr": "Logistique"
     },
     "languages": {
-      "es": [
-        "Español",
-        "Inglés",
-        "Francés"
-      ],
-      "en": [
-        "Spanish",
-        "English",
-        "French"
-      ],
-      "fr": [
-        "Espagnol",
-        "Anglais",
-        "Français"
-      ]
+      "es": ["Español", "Inglés", "Francés"],
+      "en": ["Spanish", "English", "French"],
+      "fr": ["Espagnol", "Anglais", "Français"]
     },
     "features": [
       {
@@ -199,6 +180,11 @@
         }
       }
     ],
+    "availability": {
+      "es": "Estamos trabajando para que la plataforma pueda usarse en cuatro países: Canadá, Estados Unidos, México y Cuba.",
+      "en": "We are working to make the platform available in four countries: Canada, the United States, Mexico and Cuba.",
+      "fr": "Nous travaillons pour que la plateforme puisse être utilisée dans quatre pays : le Canada, les États-Unis, le Mexique et Cuba."
+    },
     "platforms": [
       {
         "id": "android",

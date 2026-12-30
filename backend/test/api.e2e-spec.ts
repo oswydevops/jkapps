@@ -71,6 +71,7 @@ describe('API', () => {
     '/api/apps/facturo/download/windows',
     '/api/apps/facturo/download/ios',
     '/api/apps/fleetora/download/ios',
+    '/api/apps/facturo/download/ios/check',
     '/api/apps/ferrestock',
     '/api/sites',
     '/api/contact',
@@ -78,4 +79,33 @@ describe('API', () => {
   ])('responde 404 en %s', (url) =>
     request(app.getHttpServer()).get(url).expect(404),
   );
+
+  it.each([
+    [
+      'retirado',
+      () => Promise.resolve(new Response(null, { status: 404 })),
+      false,
+    ],
+    // Un corte de este servidor no debe bloquear al visitante.
+    ['sin conexión', () => Promise.reject(new Error('red')), true],
+    ['atascado', () => new Promise<Response>(() => {}), true],
+    // El último: a partir de aquí se recuerda que está publicado.
+    ['publicado', () => Promise.resolve(new Response(null)), true],
+  ])('comprueba el archivo de la descarga: %s', async (_, answer, ready) => {
+    const remote = vi.spyOn(globalThis, 'fetch').mockImplementation(answer);
+    const { body } = await request(app.getHttpServer())
+      .get('/api/apps/facturo/download/android/check')
+      .expect(200);
+    remote.mockRestore();
+    expect(body).toEqual({ ready });
+  });
+
+  it('no vuelve a preguntar por un archivo que acaba de ver', async () => {
+    const remote = vi.spyOn(globalThis, 'fetch');
+    await request(app.getHttpServer())
+      .get('/api/apps/facturo/download/android/check')
+      .expect(200, { ready: true });
+    expect(remote).not.toHaveBeenCalled();
+    remote.mockRestore();
+  });
 });

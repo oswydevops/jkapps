@@ -23,7 +23,12 @@ import { Logo } from './logo';
               routerLinkActive="active"
               ariaCurrentWhenActive="page"
               [routerLinkActiveOptions]="{ exact: item.path === '/' }"
-              ><span>{{ item.label }}</span></a
+              ><span>
+                @if (item.path === '/') {
+                  <app-icon name="home" />
+                }
+                {{ item.label }}</span
+              ></a
             >
           }
         </div>
@@ -49,21 +54,25 @@ import { Logo } from './logo';
       display: block;
       position: sticky;
       z-index: 50;
-      top: calc(var(--edge) + 1px);
+      top: 0;
       view-transition-name: cabecera;
     }
     header {
+      position: relative;
       display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 14px;
+      grid-template: var(--header) / 1fr auto auto;
+      gap: 0 12px;
       align-items: center;
-      height: var(--header);
-      padding-inline: clamp(16px, 2vw, 32px);
-      border-bottom: 1px solid var(--line);
-      border-radius: 21px 21px 0 0;
-      background: #042838;
-      /* Cubre el pixel del borde de la ventana, por donde asomaba el contenido al desplazarse. */
-      box-shadow: 0 -1px 0 1px #042838;
+      max-width: 1360px;
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+    :host::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 -18px;
+      background: linear-gradient(var(--night) 62%, transparent);
+      pointer-events: none;
     }
     .logo {
       justify-self: start;
@@ -73,41 +82,53 @@ import { Logo } from './logo';
     }
     .tabs {
       position: absolute;
+      bottom: calc((var(--header) - 54px) / 2);
       left: 50%;
       translate: -50%;
       display: flex;
-      gap: 4px;
-      padding: 4px;
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      background: rgb(2 24 36 / 0.5);
+      gap: 2px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--paper);
+      box-shadow: 0 14px 34px -14px rgb(0 0 0 / 0.7);
     }
     .tabs a {
       position: relative;
       display: flex;
       align-items: center;
       min-height: 44px;
-      padding: 0 20px;
-      font-size: 1.06rem;
+      padding: 0 22px;
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: 1rem;
       font-weight: 500;
-      color: var(--soft);
-      transition: color 0.2s;
+      transition:
+        color 0.2s,
+        background-color 0.2s;
     }
-    .tabs a:hover {
+    .tabs a:not(.active):hover {
+      background: rgb(11 42 30 / 0.09);
+    }
+    .tabs .active {
       color: #fff;
     }
     .tabs span {
       position: relative;
       z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .tabs app-icon {
+      --icon: 19px;
     }
     /* La pestaña activa se desliza a la siguiente durante el cambio de vista */
     .tabs .active::before {
       content: '';
       position: absolute;
       inset: 0;
-      border: 1px solid var(--line-strong);
-      border-radius: 9px;
-      background: var(--raised);
+      border-radius: 999px;
+      background: var(--ink);
       view-transition-name: pestana;
     }
     /* Con nombre propio, las etiquetas quedan por encima de la pestaña mientras se desliza */
@@ -120,19 +141,16 @@ import { Logo } from './logo';
     .tabs a:nth-child(3) span {
       view-transition-name: etiqueta-3;
     }
+    app-language-select {
+      grid-area: 1 / 2;
+    }
     .btn {
-      grid-column: 3;
-      grid-row: 1;
+      grid-area: 1 / 3;
       min-height: 46px;
       padding: 0 20px;
-      font-size: 1.06rem;
-    }
-    app-language-select {
-      grid-column: 2;
-      grid-row: 1;
+      font-size: 0.9rem;
     }
     .toggle {
-      grid-column: 3;
       --icon: 28px;
       display: none;
       place-items: center;
@@ -142,26 +160,27 @@ import { Logo } from './logo';
       border: 0;
       background: none;
     }
-    @media (max-width: 1100px) {
+    @media (max-width: 1220px) {
       .toggle {
+        grid-area: 1 / 3;
         display: grid;
       }
       nav {
         position: absolute;
-        inset: calc(100% + 1px) 0 auto;
+        inset: calc(100% - 4px) var(--gutter) auto;
         display: grid;
-        gap: 22px;
-        padding: 14px 16px 26px;
-        border-bottom: 1px solid var(--line-strong);
-        border-radius: 0 0 20px 20px;
-        background: #04293a;
-        box-shadow: 0 30px 50px rgb(0 0 0 / 0.5);
+        gap: 14px;
+        padding: 12px;
+        border-radius: 28px;
+        background: var(--paper);
+        box-shadow: 0 30px 60px rgb(0 0 0 / 0.6);
         visibility: hidden;
         opacity: 0;
-        transform: translateY(-14px);
+        transform: translateY(-12px) scale(0.98);
+        transform-origin: 90% 0;
         transition:
           opacity 0.2s,
-          transform 0.3s var(--ease),
+          transform 0.35s var(--ease),
           visibility 0.2s;
       }
       nav.open {
@@ -173,14 +192,17 @@ import { Logo } from './logo';
         position: static;
         translate: none;
         display: grid;
+        padding: 0;
+        box-shadow: none;
       }
       .tabs a {
         min-height: 56px;
-        font-size: 1.25rem;
+        font-size: 1.15rem;
       }
       .btn {
         grid-area: auto;
-        min-height: 54px;
+        min-height: 56px;
+        font-size: 1rem;
       }
     }
   `,

@@ -12,6 +12,8 @@ export function setupApp(app: INestApplication): void {
           // Angular inserta los estilos de componentes en etiquetas <style>.
           'style-src': ["'self'", "'unsafe-inline'"],
           'img-src': ["'self'", 'data:', 'blob:'],
+          // Las descargas se comprueban en el dominio que las aloja (GitHub).
+          'connect-src': ["'self'", 'https:'],
           'upgrade-insecure-requests': null,
         },
       },

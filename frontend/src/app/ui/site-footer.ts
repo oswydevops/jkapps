@@ -10,7 +10,7 @@ import { I18n } from '../core/i18n';
   `,
   styles: `
     footer {
-      padding: 26px clamp(16px, 2vw, 32px);
+      padding: 26px var(--gutter);
       border-top: 1px solid var(--line);
       text-align: center;
       font-size: 1rem;

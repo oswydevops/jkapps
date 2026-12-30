@@ -1,6 +1,14 @@
-import { Group, MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial, Texture } from 'three';
+import {
+  Group,
+  Material,
+  MathUtils,
+  Mesh,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
+  Texture,
+} from 'three';
 import type { Lang } from '../core/i18n';
-import { castShadows, clay, dressScene } from './laptop';
+import { castShadows, copper, dressScene, pedestal, satin } from './laptop';
 import { ScreenId, screenTexture } from './screens';
 import { drawMark, face, fontsReady, loadImage, paint, roundedShape, slab } from './shapes';
 import { Stage } from './stage';
@@ -10,7 +18,54 @@ const H = 4.24;
 const REST = -0.42;
 const TURN = Math.PI * 2;
 
-/** Teléfono de arcilla que se gira con el dedo o el ratón. */
+/** Teléfono completo; `screen` es el material de la pantalla. */
+export function buildPhone(screen: Material): Group {
+  const phone = new Group();
+  const frame = new Mesh(
+    slab(roundedShape(W + 0.1, H + 0.1, 0.38), 0.18, 0.06),
+    satin(0x25342d, 0.34, 0.5),
+  );
+  const w = W - 0.02;
+  const h = H - 0.02;
+  const inner = roundedShape(w, h, 0.31);
+  const display = new Mesh(face(inner, w, h), screen);
+  display.position.z = 0.152;
+
+  const back = new Mesh(
+    face(inner, w, h),
+    new MeshStandardMaterial({
+      map: paint(500, 1040, (ctx) => {
+        ctx.fillStyle = '#1c3a2e';
+        ctx.fillRect(0, 0, 500, 1040);
+        drawMark(ctx, 105, 390, 290, '#f3f7ee', '#c6f24e');
+        ctx.fillStyle = '#10261d';
+        ctx.beginPath();
+        ctx.roundRect(40, 40, 190, 190, 52);
+        ctx.fill();
+        ctx.fillStyle = '#04110b';
+        for (const [x, y] of [
+          [90, 92],
+          [178, 92],
+          [90, 178],
+        ]) {
+          ctx.beginPath();
+          ctx.arc(x, y, 32, 0, 7);
+          ctx.fill();
+        }
+      }),
+      roughness: 0.5,
+    }),
+  );
+  back.rotation.y = Math.PI;
+  back.position.z = -0.152;
+  const button = new Mesh(slab(roundedShape(0.05, 0.46, 0.02), 0.06, 0.012), copper());
+  button.position.set(W / 2 + 0.12, 0.62, 0);
+
+  phone.add(frame, display, back, button);
+  return phone;
+}
+
+/** Teléfono que flota sobre su pedestal y se gira con el dedo o el ratón. */
 export class PhoneScene extends Stage {
   private readonly phone = new Group();
   private readonly display: MeshBasicMaterial;
@@ -36,52 +91,14 @@ export class PhoneScene extends Stage {
   ) {
     super(canvas);
     dressScene(this.scene);
-    // El teléfono flota: no necesita la sombra del suelo.
-    this.scene.children.filter((o) => o instanceof Mesh).forEach((o) => (o.visible = false));
-
-    const frame = new Mesh(slab(roundedShape(W + 0.1, H + 0.1, 0.38), 0.18, 0.06), clay(0x3a86bd));
-    const w = W - 0.02;
-    const h = H - 0.02;
-    const inner = roundedShape(w, h, 0.31);
     this.display = new MeshBasicMaterial({ map: this.draw(lang), toneMapped: false });
-    const display = new Mesh(face(inner, w, h), this.display);
-    display.position.z = 0.152;
-
-    const back = new Mesh(
-      face(inner, w, h),
-      new MeshStandardMaterial({
-        map: paint(500, 1040, (ctx) => {
-          ctx.fillStyle = '#2f7cb0';
-          ctx.fillRect(0, 0, 500, 1040);
-          drawMark(ctx, 150, 420, 200, '#d8f3fc', '#ff8a52');
-          ctx.fillStyle = '#17425e';
-          ctx.beginPath();
-          ctx.roundRect(40, 40, 190, 190, 52);
-          ctx.fill();
-          ctx.fillStyle = '#08202f';
-          for (const [x, y] of [
-            [90, 92],
-            [178, 92],
-            [90, 178],
-          ]) {
-            ctx.beginPath();
-            ctx.arc(x, y, 32, 0, 7);
-            ctx.fill();
-          }
-        }),
-        roughness: 0.5,
-      }),
-    );
-    back.rotation.y = Math.PI;
-    back.position.z = -0.152;
-    const button = new Mesh(slab(roundedShape(0.05, 0.46, 0.02), 0.06, 0.012), clay(0xef6a2e));
-    button.position.set(W / 2 + 0.12, 0.62, 0);
-
-    this.phone.add(frame, display, back, button);
+    this.phone.add(buildPhone(this.display));
     castShadows(this.phone);
     this.phone.rotation.z = 0.07;
     this.yaw = this.still ? REST : REST - 1.6;
-    this.scene.add(this.phone);
+    const stand = pedestal(1.75, 0.5, 2.6);
+    stand.position.y = -2.44;
+    this.scene.add(this.phone, stand);
     this.start();
   }
 
@@ -91,7 +108,9 @@ export class PhoneScene extends Stage {
   }
 
   protected override onResize(aspect: number): void {
-    this.camera.position.set(0, 0, Math.max(9.8, 9.8 * (0.66 / aspect)));
+    const distance = Math.max(12, 12 * (0.7 / aspect));
+    this.camera.position.set(0, 0.6, distance);
+    this.camera.lookAt(0, -0.42, 0);
   }
 
   protected override onTap(): void {

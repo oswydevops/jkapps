@@ -108,9 +108,9 @@
       },
       "includes": [
         {
-          "es": "APIs con Node.js y NestJS",
-          "en": "APIs with Node.js and NestJS",
-          "fr": "API avec Node.js et NestJS"
+          "es": "APIs con Node.js, NestJS y Python",
+          "en": "APIs with Node.js, NestJS and Python",
+          "fr": "API avec Node.js, NestJS et Python"
         },
         {
           "es": "Mensajería con Apache Kafka",
@@ -121,6 +121,11 @@
           "es": "Servidores Linux con Docker y Nginx",
           "en": "Linux servers with Docker and Nginx",
           "fr": "Serveurs Linux avec Docker et Nginx"
+        },
+        {
+          "es": "Despliegue en Google Cloud, AWS y Azure",
+          "en": "Deployment on Google Cloud, AWS and Azure",
+          "fr": "Déploiement sur Google Cloud, AWS et Azure"
         }
       ]
     }

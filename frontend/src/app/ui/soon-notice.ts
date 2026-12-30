@@ -20,9 +20,9 @@ import { Icon } from './icon';
       align-items: center;
       gap: 16px;
       padding: 16px 18px;
-      border: 1px solid rgb(242 112 58 / 0.55);
-      border-radius: 14px;
-      background: linear-gradient(120deg, rgb(203 74 20 / 0.28), rgb(10 52 70 / 0.7) 60%);
+      border: 1px solid rgb(198 242 78 / 0.45);
+      border-radius: 18px;
+      background: rgb(14 52 38 / 0.7);
     }
     .bell {
       --icon: 26px;
@@ -31,8 +31,9 @@ import { Icon } from './icon';
       place-items: center;
       width: 48px;
       height: 48px;
-      border-radius: 12px;
-      background: var(--orange);
+      border-radius: 50%;
+      background: var(--lime);
+      color: var(--ink);
       transform-origin: 50% 0;
       animation: ring 1.1s 0.7s ease-in-out;
     }

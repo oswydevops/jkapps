@@ -24,8 +24,16 @@ interface StoredFile {
   modified: number;
 }
 
+/** Lo que se espera a GitHub antes de dar la descarga por buena. */
+const PATIENCE = 1500;
+/** Lo que se recuerda que un archivo está publicado. */
+const REMEMBER = 5 * 60_000;
+
 @Injectable()
 export class CatalogService {
+  /** Archivos vistos en GitHub y hasta cuándo darlos por publicados. */
+  private readonly published = new Map<string, number>();
+
   async listApps(lang: Lang = 'es'): Promise<AppView[]> {
     const apps = await this.readApps(lang);
     return Promise.all(apps.map((app) => this.toView(app)));
@@ -64,6 +72,36 @@ export class CatalogService {
       );
     }
     return { kind: 'file', path: file.path, fileName: file.name };
+  }
+
+  /**
+   * Dice si el archivo de la descarga sigue publicado. Solo contesta que no cuando lo sabe seguro: si
+   * GitHub tarda o este servidor no llega a él, la descarga no debe esperar ni quedar bloqueada.
+   */
+  async isDownloadReady(slug: string, platformId: string): Promise<boolean> {
+    const target = await this.resolveDownload(slug, platformId);
+    if (target.kind === 'file') return true;
+    if ((this.published.get(target.url) ?? 0) > Date.now()) return true;
+    let timer: NodeJS.Timeout | undefined;
+    const patience = new Promise<boolean>((resolve) => {
+      timer = setTimeout(() => resolve(true), PATIENCE);
+    });
+    const ready = await Promise.race([this.isPublished(target.url), patience]);
+    clearTimeout(timer);
+    return ready;
+  }
+
+  private async isPublished(url: string): Promise<boolean> {
+    try {
+      const { ok, status } = await fetch(url, {
+        method: 'HEAD',
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (ok) this.published.set(url, Date.now() + REMEMBER);
+      return status !== 404 && status !== 410;
+    } catch {
+      return true;
+    }
   }
 
   private isBlocked(app: AppSource, platform: PlatformSource): boolean {

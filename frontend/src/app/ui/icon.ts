@@ -2,6 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { BRAND_PATHS, BrandName } from './brand-paths';
 
 const LINE_PATHS = {
+  home: 'M4 11 12 4l8 7v9h-5.500v-5.500h-5V20H4z',
   arrow: 'M4 12h16M13 5l7 7-7 7',
   download: 'M12 4v11M7 11l5 5 5-5M5 20h14',
   check: 'm5 12.5 4.5 4.5L19 7.5',

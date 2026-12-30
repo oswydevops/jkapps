@@ -25,6 +25,8 @@ export interface AppSource {
   category: string;
   languages: string[];
   features: { title: string; text: string }[];
+  /** En qué países funciona. */
+  availability?: string;
   platforms: PlatformSource[];
 }
 

@@ -21,6 +21,7 @@ export interface AppView {
   category: string;
   languages: string[];
   features: { title: string; text: string }[];
+  availability?: string;
   platforms: PlatformView[];
 }
 

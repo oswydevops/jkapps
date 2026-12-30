@@ -70,7 +70,7 @@ export function paint(
   return texture;
 }
 
-export const FONT = 'Barlow, system-ui, sans-serif';
+export const FONT = '"Figtree Variable", system-ui, sans-serif';
 
 /** El lienzo 2D no espera a las fuentes web: hay que cargarlas antes de dibujar. */
 export const fontsReady = () =>
@@ -85,7 +85,7 @@ export function loadImage(src: string): Promise<HTMLImageElement | null> {
   });
 }
 
-/** Monograma JK, el mismo trazo que favicon.svg (32 × 32). */
+/** Monograma JK, el mismo dibujo que favicon.svg (222 × 222) sin el fondo. */
 export function drawMark(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -96,13 +96,21 @@ export function drawMark(
 ): void {
   ctx.save();
   ctx.translate(x, y);
-  ctx.scale(size / 32, size / 32);
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 3.2;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  ctx.stroke(new Path2D('M13 8v11.5a4 4 0 0 1-7 2.6M18.5 8v16'));
-  ctx.strokeStyle = accent;
-  ctx.stroke(new Path2D('M26 8l-7.5 8.4L26 24'));
+  ctx.scale(size / 222, size / 222);
+  ctx.translate(-37.25, -10.75);
+  ctx.fillStyle = accent;
+  ctx.fill(
+    new Path2D(
+      'M146.5 112.5 162 97c5.5-5.5 6.5-11.5 11.5-17.5H197v7C186 101 172 115.500 146.500 139.500zM199 69h15.500v16H199zM219 55h16.500v17H219zM216 86h13.500v13H216zM100 121C76 133 61 148 61 165c0 15 17 23.500 43 23.500 32 0 61-13 79-31-25 14.500-51 23-74 23-25 0-37.500-8.500-37.500-23.500 0-11 8.500-24 28.500-36z',
+    ),
+  );
+  ctx.fillStyle = color;
+  ctx.fill(
+    new Path2D(
+      'M117 79h21.500v54c0 20.500-11.500 35-29.500 35H86.500l5-19.500H103c9 0 14-5.500 14-15.500zM177.500 119 231.500 172h-32L162 134.500z',
+    ),
+  );
+  ctx.globalAlpha = 0.3;
+  ctx.fill(new Path2D('M147 79h12v13.500l-12 10z'));
   ctx.restore();
 }
