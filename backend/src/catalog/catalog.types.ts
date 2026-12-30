@@ -16,6 +16,8 @@ export interface AppSource {
   name: string;
   /** 'soon' anuncia la app y bloquea todas sus descargas. */
   status: 'available' | 'soon';
+  /** Muestra la etiqueta «Fase de pruebas». */
+  beta?: boolean;
   tagline: string;
   description: string;
   version: string;

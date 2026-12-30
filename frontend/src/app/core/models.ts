@@ -13,6 +13,7 @@ export interface AppView {
   slug: string;
   name: string;
   status: 'available' | 'soon';
+  beta?: boolean;
   tagline: string;
   description: string;
   version: string;

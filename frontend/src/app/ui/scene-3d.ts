@@ -16,6 +16,10 @@ import type { Stage } from '../three/stage';
 
 export type SceneName = 'builder' | 'mascot' | ScreenId;
 
+/** Pantalla 3D de una app, si está dibujada en three/screens.ts. */
+export const screenOf = (slug: string): ScreenId | null =>
+  slug === 'facturo' || slug === 'fleetora' ? slug : null;
+
 interface Mounted {
   canvas: HTMLCanvasElement;
   scene: Stage;

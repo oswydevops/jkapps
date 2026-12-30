@@ -94,6 +94,9 @@
 .title h3 {
   font-size: 1.8rem;
 }
+.title .pill {
+  margin-top: 12px;
+}
 .title a:hover {
   color: var(--ember);
 }

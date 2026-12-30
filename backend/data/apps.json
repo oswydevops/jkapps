@@ -1,8 +1,9 @@
 [
   {
     "slug": "facturo",
-    "name": "Facturo",
+    "name": "Facturo-Beta",
     "status": "available",
+    "beta": true,
     "tagline": {
       "es": "Facturación para talleres mecánicos",
       "en": "Invoicing for auto repair shops",
@@ -111,8 +112,9 @@
   },
   {
     "slug": "fleetora",
-    "name": "Fleetora",
-    "status": "soon",
+    "name": "Fleetora-Beta",
+    "status": "available",
+    "beta": true,
     "tagline": {
       "es": "Cada viaje bajo control",
       "en": "Every trip under control",
@@ -123,7 +125,7 @@
       "en": "Truck fleet management with one view for the office and another for the driver.",
       "fr": "Gestion de flottes de camions avec une vue pour l’administration et une autre pour le chauffeur."
     },
-    "version": "1.0.0",
+    "version": "1.0 beta",
     "icon": "/icons/fleetora.svg",
     "category": {
       "es": "Logística",
@@ -200,11 +202,22 @@
     "platforms": [
       {
         "id": "android",
-        "requirement": "Android"
+        "url": "https://github.com/oswydevops/fleetorareleases/releases/latest/download/fleetora-beta.apk",
+        "requirement": {
+          "es": "Android 7.0 o superior",
+          "en": "Android 7.0 or later",
+          "fr": "Android 7.0 ou version ultérieure"
+        },
+        "note": {
+          "es": "Al abrir el archivo, Android te pedirá permiso para instalar aplicaciones desde tu navegador. Acéptalo y continúa con la instalación.",
+          "en": "When you open the file, Android will ask for permission to install apps from your browser. Allow it and continue with the installation.",
+          "fr": "À l’ouverture du fichier, Android vous demandera l’autorisation d’installer des applications depuis votre navigateur. Acceptez et poursuivez l’installation."
+        }
       },
       {
         "id": "ios",
-        "requirement": "iPhone"
+        "requirement": "iPhone",
+        "disabled": true
       }
     ]
   }

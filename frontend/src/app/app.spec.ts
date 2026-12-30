@@ -16,6 +16,7 @@ const app = (
 ): AppView => ({
   slug,
   status,
+  beta: status === 'available',
   name: slug,
   tagline: 't',
   description: 'd',
@@ -140,6 +141,12 @@ describe('Sitio J.K Apps', () => {
     const page = await visit('/apps/movil');
     expect(page.textContent).toContain('1 MB');
     expect(page.textContent).toContain('Nota de instalación');
+  });
+
+  it('marca las apps en fase de pruebas', async () => {
+    for (const url of ['/', '/apps', '/apps/movil']) {
+      expect((await visit(url)).textContent, url).toContain('Fase de pruebas');
+    }
   });
 
   it('avisa si la app no existe', async () => {

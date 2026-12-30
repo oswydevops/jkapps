@@ -27,7 +27,12 @@ describe('API', () => {
       slug: string;
       platforms: { available: boolean; downloadUrl: string | null }[];
     }[];
-    expect(list.map((a) => a.slug)).toEqual(['facturo', 'fleetora']);
+    expect(
+      list.map((a) => [a.slug, a.platforms.map((p) => p.downloadUrl)]),
+    ).toEqual([
+      ['facturo', ['/api/apps/facturo/download/android', null]],
+      ['fleetora', ['/api/apps/fleetora/download/android', null]],
+    ]);
     for (const p of list.flatMap((a) => a.platforms)) {
       expect(p.available).toBe(p.downloadUrl !== null);
     }
@@ -65,7 +70,7 @@ describe('API', () => {
     '/api/apps/nada',
     '/api/apps/facturo/download/windows',
     '/api/apps/facturo/download/ios',
-    '/api/apps/fleetora/download/android',
+    '/api/apps/fleetora/download/ios',
     '/api/apps/ferrestock',
     '/api/sites',
     '/api/contact',

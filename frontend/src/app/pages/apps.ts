@@ -4,7 +4,7 @@ import { Api } from '../core/api';
 import { I18n } from '../core/i18n';
 import { DownloadButton } from '../ui/download-button';
 import { LoadError } from '../ui/load-error';
-import { Scene3d } from '../ui/scene-3d';
+import { Scene3d, screenOf } from '../ui/scene-3d';
 import { SoonNotice } from '../ui/soon-notice';
 import { SwapIcon } from '../ui/swap-icon';
 
@@ -40,6 +40,9 @@ import { SwapIcon } from '../ui/swap-icon';
             <h2>
               <a [routerLink]="['/apps', app.slug]">{{ app.name }}</a>
             </h2>
+            @if (app.beta) {
+              <p class="pill">{{ t().apps.beta }}</p>
+            }
             <p class="tag">{{ app.tagline }}</p>
             <p class="soft">{{ app.description }}</p>
             <div class="downloads">
@@ -51,9 +54,9 @@ import { SwapIcon } from '../ui/swap-icon';
               >{{ t().apps.more(app.name) }} <app-swap-icon
             /></a>
           </div>
-          @if (app.slug === 'facturo') {
-            <div class="phone" style="view-transition-name: telefono">
-              <app-scene-3d scene="facturo" [label]="t().apps.phone(app.name)" />
+          @if (screenOf(app.slug); as screen) {
+            <div class="phone" [style.view-transition-name]="'telefono-' + app.slug">
+              <app-scene-3d [scene]="screen" [label]="t().apps.phone(app.name)" />
             </div>
           }
         </article>
@@ -111,6 +114,9 @@ import { SwapIcon } from '../ui/swap-icon';
     }
     .main h2 {
       margin-top: 24px;
+    }
+    .pill {
+      margin: 14px 0 10px;
     }
     h2 a:hover {
       color: var(--ember);
@@ -173,6 +179,7 @@ import { SwapIcon } from '../ui/swap-icon';
 export class Apps {
   protected readonly api = inject(Api);
   protected readonly t = inject(I18n).t;
+  protected readonly screenOf = screenOf;
   protected readonly available = computed(() =>
     this.api.apps().filter((app) => app.status === 'available'),
   );

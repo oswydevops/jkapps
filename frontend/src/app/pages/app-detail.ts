@@ -3,10 +3,9 @@ import { RouterLink } from '@angular/router';
 import { Api } from '../core/api';
 import { I18n } from '../core/i18n';
 import { PLATFORM_NAMES } from '../core/models';
-import type { ScreenId } from '../three/screens';
 import { DownloadButton } from '../ui/download-button';
 import { LoadError } from '../ui/load-error';
-import { Scene3d } from '../ui/scene-3d';
+import { Scene3d, screenOf } from '../ui/scene-3d';
 import { SoonNotice } from '../ui/soon-notice';
 
 @Component({
@@ -25,6 +24,9 @@ import { SoonNotice } from '../ui/soon-notice';
             [style.view-transition-name]="'icon-' + app.slug"
           />
           <h1>{{ app.name }}</h1>
+          @if (app.beta) {
+            <p class="pill">{{ t().apps.beta }}</p>
+          }
           <p class="lead">{{ app.description }}</p>
           @if (app.status === 'soon') {
             <app-soon-notice [name]="app.name" />
@@ -37,10 +39,7 @@ import { SoonNotice } from '../ui/soon-notice';
           }
         </div>
         @if (screen(); as screen) {
-          <div
-            class="phone"
-            [style.view-transition-name]="screen === 'facturo' ? 'telefono' : null"
-          >
+          <div class="phone" [style.view-transition-name]="'telefono-' + app.slug">
             <app-scene-3d [scene]="screen" [label]="t().apps.phone(app.name)" />
           </div>
         }
@@ -118,6 +117,9 @@ import { SoonNotice } from '../ui/soon-notice';
     img {
       margin: 18px 0 26px;
       border-radius: 28px;
+    }
+    .pill {
+      margin-top: 18px;
     }
     .downloads {
       display: flex;
@@ -213,11 +215,7 @@ export class AppDetail {
   protected readonly notes = computed(
     () => this.app()?.platforms.filter((p) => p.available && p.note) ?? [],
   );
-  /** Solo hay pantallas dibujadas para estas apps (ver three/screens.ts). */
-  protected readonly screen = computed<ScreenId | null>(() => {
-    const slug = this.slug();
-    return slug === 'facturo' || slug === 'fleetora' ? slug : null;
-  });
+  protected readonly screen = computed(() => screenOf(this.slug()));
 
   protected megabytes(bytes: number): string {
     const size = (bytes / 1_048_576).toLocaleString(this.i18n.lang(), {

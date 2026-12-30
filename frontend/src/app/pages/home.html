@@ -59,6 +59,9 @@
                 <a [routerLink]="['/apps', app.slug]">{{ app.name }}</a>
               </h3>
               <p class="muted">{{ app.tagline }}</p>
+              @if (app.beta) {
+                <p class="pill">{{ t().apps.beta }}</p>
+              }
             </div>
           </div>
           @if (app.status === 'soon') {
