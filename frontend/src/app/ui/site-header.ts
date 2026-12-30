@@ -49,7 +49,7 @@ import { Logo } from './logo';
       display: block;
       position: sticky;
       z-index: 50;
-      top: 0;
+      top: calc(var(--edge) + 1px);
       view-transition-name: cabecera;
     }
     header {
@@ -62,6 +62,8 @@ import { Logo } from './logo';
       border-bottom: 1px solid var(--line);
       border-radius: 21px 21px 0 0;
       background: #042838;
+      /* Cubre el pixel del borde de la ventana, por donde asomaba el contenido al desplazarse. */
+      box-shadow: 0 -1px 0 1px #042838;
     }
     .logo {
       justify-self: start;
